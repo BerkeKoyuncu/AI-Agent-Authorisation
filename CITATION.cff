@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using the metadata below."
+type: software
+title: "AI Agent Authorisation Under Prompt Injection"
+authors:
+  - family-names: Koyuncu
+    given-names: Berke
+repository-code: "https://github.com/BerkeKoyuncu/AI-Agent-Authorisation"
+license: MIT
+version: "0.1.0"
+keywords:
+  - AI agents
+  - authorisation
+  - prompt injection
+  - least privilege
+  - computer security
