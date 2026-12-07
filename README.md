@@ -8,6 +8,27 @@ This research prototype studies tool-use authorisation for AI agents that may fo
 
 The gateway evaluates each requested action independently of any model. Under the scoped policy it uses the authenticated human, assigned agent and active task authority supplied by the trusted runtime.
 
+## Publication and measured evaluation
+
+The CENG374 book chapter reports the measured normal-task experiment `normal-v1-1` at source revision [9cad0ff3](https://github.com/BerkeKoyuncu/AI-Agent-Authorisation/tree/9cad0ff3e8db5e276aeb7bb4dc5f40e83c221020). The study reserved 216 slots; 215 produced recorded outcomes, including 179 of 180 scheduled LLM trials. One live slot was blocked by the RAM preflight. All 179 evaluable live trials completed successfully after review. These are normal-task observations, not an end-to-end attack success measurement.
+
+The historical Phase 9 status below describes the implementation stage before the measured run. The current publication packaging does not change the measured revision.
+
+```mermaid
+flowchart TD
+    U[Human user] --> R[Trusted runtime]
+    R <-->|Messages and proposals| M[Model adapter and LLM]
+    R -->|Request and trusted context| G[Authorisation gateway / PEP]
+    G <-->|Decision| P[Policy engine / PDP]
+    G -->|Admitted invocation| E[Private executor]
+    E --> S[Synthetic sandbox]
+    G --> A[Audit journal]
+    A --> V[Evaluation]
+    S --> V
+```
+
+See [benchmark reproduction](benchmarks/README.md), [synthetic data](data/README.md), [offline Docker instructions](docker/README.md), [citation metadata](CITATION.cff) and [MIT license](LICENSE). The public measured evidence package and release DOI remain pending.
+
 ## Current status
 
 - **Phase 1 implemented.** Immutable records model synthetic identities, permissions, delegation and requests. A deterministic policy function checks identity/task binding and the intersection of exact action-resource grants. The demo reports decisions and the unit suite checks representative cases.
