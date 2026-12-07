@@ -1,0 +1,26 @@
+name: Offline verification
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: python -m pip install ".[dev]" build ruff pip-audit
+      - run: python -m build
+      - run: ruff check --select E9,F63,F7,F82 src tests
+      - run: python -m pytest -q
+      - run: pip-audit
+  docker-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -f docker/Dockerfile -t agent-authz:offline .
+      - run: docker run --rm --network none agent-authz:offline
